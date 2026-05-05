@@ -18,6 +18,7 @@ import random
 
 # Third-party libraries
 import numpy as np
+import matplotlib.pyplot as plt
 
 class Network(object):
 
@@ -57,7 +58,8 @@ class Network(object):
 
         training_data = list(training_data)
         n = len(training_data)
-
+        epoch_num = [] 
+        score = []
         if test_data:
             test_data = list(test_data)
             n_test = len(test_data)
@@ -71,8 +73,11 @@ class Network(object):
                 self.update_mini_batch(mini_batch, eta)
             if test_data:
                 print("Epoch {} : {} / {}".format(j,self.evaluate(test_data),n_test))
+                epoch_num.append(j)
+                score.append(self.evaluate(test_data)/10000)
             else:
                 print("Epoch {} complete".format(j))
+        return list(zip(epoch_num, score))
 
     def update_mini_batch(self, mini_batch, eta):
         """Update the network's weights and biases by applying
